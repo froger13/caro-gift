@@ -9,21 +9,21 @@
    Reemplaza `iv` y `data` con el bloque que te dará generador.html
    ========================================================================= */
 const GIFT_CONFIG = {
-  iv: '',
-  data: '',
+  iv: "O5JO80gEsa4Y22V2",
+  data: "vg7slRHTWwCMjdQt4wVJN3hd6QUVZAfhzRDxtsbRRdxs7ykhzD09x2z1jqGz1xEqhdlV1uv5YWmsVEtGLOixgaZilri1e9KCS8s",
 };
 
 const state = {
-  email: '',
-  password: '',
+  email: "",
+  password: "",
   passwordVisible: false,
 };
 
 function base64UrlToBytes(base64Url) {
   const padded = base64Url
-    .replace(/-/g, '+')
-    .replace(/_/g, '/')
-    .padEnd(Math.ceil(base64Url.length / 4) * 4, '=');
+    .replace(/-/g, "+")
+    .replace(/_/g, "/")
+    .padEnd(Math.ceil(base64Url.length / 4) * 4, "=");
   const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) {
@@ -33,10 +33,10 @@ function base64UrlToBytes(base64Url) {
 }
 
 function getKeyFromHash() {
-  const rawHash = window.location.hash.replace(/^#/, '');
+  const rawHash = window.location.hash.replace(/^#/, "");
   if (!rawHash) return null;
   const params = new URLSearchParams(rawHash);
-  return params.get('k');
+  return params.get("k");
 }
 
 async function decryptGift(keyBase64Url, ivBase64Url, cipherBase64Url) {
@@ -45,17 +45,17 @@ async function decryptGift(keyBase64Url, ivBase64Url, cipherBase64Url) {
   const cipherBytes = base64UrlToBytes(cipherBase64Url);
 
   const cryptoKey = await window.crypto.subtle.importKey(
-    'raw',
+    "raw",
     keyBytes,
-    { name: 'AES-GCM' },
+    { name: "AES-GCM" },
     false,
-    ['decrypt']
+    ["decrypt"],
   );
 
   const decryptedBuffer = await window.crypto.subtle.decrypt(
-    { name: 'AES-GCM', iv: ivBytes },
+    { name: "AES-GCM", iv: ivBytes },
     cryptoKey,
-    cipherBytes
+    cipherBytes,
   );
 
   const decodedText = new TextDecoder().decode(decryptedBuffer);
@@ -63,7 +63,7 @@ async function decryptGift(keyBase64Url, ivBase64Url, cipherBase64Url) {
 }
 
 function showView(viewId) {
-  const sections = ['view-sealed', 'view-revealed', 'view-locked'];
+  const sections = ["view-sealed", "view-revealed", "view-locked"];
   sections.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -74,7 +74,7 @@ function showView(viewId) {
 
 let toastTimer = null;
 function showToast(message) {
-  const toast = document.getElementById('toast');
+  const toast = document.getElementById("toast");
   if (!toast) return;
   toast.textContent = message;
   toast.hidden = false;
@@ -89,40 +89,40 @@ async function copyText(text, buttonEl, label) {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
     } else {
-      const tempInput = document.createElement('textarea');
+      const tempInput = document.createElement("textarea");
       tempInput.value = text;
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
       document.body.appendChild(tempInput);
       tempInput.select();
-      document.execCommand('copy');
+      document.execCommand("copy");
       document.body.removeChild(tempInput);
     }
 
     const originalText = buttonEl.textContent;
-    buttonEl.textContent = '¡Listo!';
-    buttonEl.classList.add('copied');
+    buttonEl.textContent = "¡Listo!";
+    buttonEl.classList.add("copied");
     showToast(`${label} copiado al portapapeles`);
 
     setTimeout(() => {
       buttonEl.textContent = originalText;
-      buttonEl.classList.remove('copied');
+      buttonEl.classList.remove("copied");
     }, 1800);
   } catch {
-    showToast('Mantén presionado el texto para copiarlo');
+    showToast("Mantén presionado el texto para copiarlo");
   }
 }
 
 function renderSnowflakes() {
-  const container = document.getElementById('snow-layer');
+  const container = document.getElementById("snow-layer");
   if (!container) return;
 
-  const glyphs = ['❄', '❅', '•', '✦'];
+  const glyphs = ["❄", "❅", "•", "✦"];
   const count = 26;
 
   for (let i = 0; i < count; i += 1) {
-    const flake = document.createElement('span');
-    flake.className = 'snowflake';
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
     flake.textContent = glyphs[i % glyphs.length];
     flake.style.left = `${Math.random() * 100}%`;
     flake.style.fontSize = `${10 + Math.random() * 12}px`;
@@ -134,18 +134,27 @@ function renderSnowflakes() {
 }
 
 function launchConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
+  const canvas = document.getElementById("confetti-canvas");
   if (!canvas) return;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   if (reducedMotion) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = ['#ff6fb5', '#ffd166', '#e63946', '#5ce1e6', '#ffffff', '#ffb3d9'];
+  const colors = [
+    "#ff6fb5",
+    "#ffd166",
+    "#e63946",
+    "#5ce1e6",
+    "#ffffff",
+    "#ffb3d9",
+  ];
   const particles = Array.from({ length: 90 }, () => ({
     x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
     y: canvas.height * 0.42,
@@ -191,53 +200,53 @@ function launchConfetti() {
 }
 
 function updatePasswordDisplay() {
-  const passEl = document.getElementById('cred-password');
-  const btnEye = document.getElementById('btn-toggle-pass');
+  const passEl = document.getElementById("cred-password");
+  const btnEye = document.getElementById("btn-toggle-pass");
   if (!passEl || !btnEye) return;
 
   if (state.passwordVisible) {
     passEl.textContent = state.password;
-    passEl.dataset.visible = 'true';
-    btnEye.textContent = 'Ocultar';
-    btnEye.setAttribute('aria-label', 'Ocultar contraseña');
-    btnEye.setAttribute('aria-pressed', 'true');
+    passEl.dataset.visible = "true";
+    btnEye.textContent = "Ocultar";
+    btnEye.setAttribute("aria-label", "Ocultar contraseña");
+    btnEye.setAttribute("aria-pressed", "true");
   } else {
-    passEl.textContent = '•'.repeat(Math.max(8, state.password.length));
-    passEl.dataset.visible = 'false';
-    btnEye.textContent = 'Ver';
-    btnEye.setAttribute('aria-label', 'Mostrar contraseña');
-    btnEye.setAttribute('aria-pressed', 'false');
+    passEl.textContent = "•".repeat(Math.max(8, state.password.length));
+    passEl.dataset.visible = "false";
+    btnEye.textContent = "Ver";
+    btnEye.setAttribute("aria-label", "Mostrar contraseña");
+    btnEye.setAttribute("aria-pressed", "false");
   }
 }
 
 function bindEvents() {
-  const openBtn = document.getElementById('btn-open-gift');
+  const openBtn = document.getElementById("btn-open-gift");
   if (openBtn) {
-    openBtn.addEventListener('click', () => {
-      const emailEl = document.getElementById('cred-email');
+    openBtn.addEventListener("click", () => {
+      const emailEl = document.getElementById("cred-email");
       if (emailEl) emailEl.textContent = state.email;
       updatePasswordDisplay();
-      showView('view-revealed');
+      showView("view-revealed");
       launchConfetti();
     });
   }
 
-  const togglePassBtn = document.getElementById('btn-toggle-pass');
+  const togglePassBtn = document.getElementById("btn-toggle-pass");
   if (togglePassBtn) {
-    togglePassBtn.addEventListener('click', () => {
+    togglePassBtn.addEventListener("click", () => {
       state.passwordVisible = !state.passwordVisible;
       updatePasswordDisplay();
     });
   }
 
-  const copyButtons = document.querySelectorAll('.btn-copy');
+  const copyButtons = document.querySelectorAll(".btn-copy");
   copyButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-copy-target');
-      if (target === 'email') {
-        copyText(state.email, btn, 'Correo');
-      } else if (target === 'password') {
-        copyText(state.password, btn, 'Contraseña');
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-copy-target");
+      if (target === "email") {
+        copyText(state.email, btn, "Correo");
+      } else if (target === "password") {
+        copyText(state.password, btn, "Contraseña");
       }
     });
   });
@@ -251,20 +260,24 @@ async function init() {
   const isConfigured = Boolean(GIFT_CONFIG.iv && GIFT_CONFIG.data);
 
   if (!isConfigured || !key) {
-    showView('view-locked');
+    showView("view-locked");
     return;
   }
 
   try {
-    const credentials = await decryptGift(key, GIFT_CONFIG.iv, GIFT_CONFIG.data);
+    const credentials = await decryptGift(
+      key,
+      GIFT_CONFIG.iv,
+      GIFT_CONFIG.data,
+    );
     if (!credentials || !credentials.email || !credentials.password) {
-      throw new Error('Invalid payload');
+      throw new Error("Invalid payload");
     }
     state.email = String(credentials.email);
     state.password = String(credentials.password);
-    showView('view-sealed');
+    showView("view-sealed");
   } catch {
-    showView('view-locked');
+    showView("view-locked");
   }
 }
 
