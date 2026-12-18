@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1e0e2b" />
+  <title>¡Feliz Navidad, Caro! — Regalo del Dulce Reino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Snow Layer -->
+  <div class="snow-layer" aria-hidden="true" id="snow-layer"></div>
+
+  <!-- Christmas Fairy Lights -->
+  <div class="lights-bar" aria-hidden="true">
+    <span class="bulb bulb-pink"></span>
+    <span class="bulb bulb-gold"></span>
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-mint"></span>
+    <span class="bulb bulb-pink"></span>
+    <span class="bulb bulb-gold"></span>
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-mint"></span>
+    <span class="bulb bulb-pink"></span>
+    <span class="bulb bulb-gold"></span>
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-mint"></span>
+  </div>
+
+  <!-- Confetti Container -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- Top Adventure Time Bubbline Emblem -->
+    <header class="hero-header">
+      <div class="emblem-row" aria-hidden="true">
+        <!-- Princess Bubblegum Crown with Santa Hat -->
+        <svg class="emblem-svg emblem-crown" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Crown base -->
+          <path d="M18 82L12 42L38 58L60 30L82 58L108 42L102 82H18Z" fill="#FFD166" stroke="#4A1D4A" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="18" y="80" width="84" height="14" rx="5" fill="#F4B400" stroke="#4A1D4A" stroke-width="4"/>
+          <!-- Blue Gem -->
+          <circle cx="60" cy="64" r="10" fill="#5CE1E6" stroke="#4A1D4A" stroke-width="3.5"/>
+          <circle cx="57" cy="61" r="3" fill="#FFFFFF" opacity="0.85"/>
+          <!-- Tiny Santa Hat tilted on right tip -->
+          <path d="M68 38C76 16 96 14 106 28C96 30 88 38 86 46L68 38Z" fill="#E63946" stroke="#4A1D4A" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="64" y="34" width="26" height="9" rx="4.5" transform="rotate(20 64 34)" fill="#FFF7FB" stroke="#4A1D4A" stroke-width="3"/>
+          <circle cx="107" cy="29" r="6" fill="#FFF7FB" stroke="#4A1D4A" stroke-width="3"/>
+        </svg>
+
+        <span class="heart-connector" aria-hidden="true">♥</span>
+
+        <!-- Marceline's Red Axe-Bass with Holly -->
+        <svg class="emblem-svg emblem-axe" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Neck -->
+          <rect x="55" y="14" width="10" height="58" rx="3" fill="#5E4B56" stroke="#2B0E24" stroke-width="3.5"/>
+          <!-- Headstock -->
+          <path d="M51 10H69L66 24H54L51 10Z" fill="#3B2333" stroke="#2B0E24" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Axe Blade Body -->
+          <path d="M60 54C42 54 22 46 18 66C14 86 34 98 60 92C86 98 106 86 102 66C98 46 78 54 60 54Z" fill="#D90429" stroke="#2B0E24" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Silver blade edge highlights -->
+          <path d="M22 68C20 80 30 88 44 88" stroke="#FFD6E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <path d="M98 68C100 80 90 88 76 88" stroke="#FFD6E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <!-- Strings -->
+          <line x1="58" y1="22" x2="58" y2="86" stroke="#FFE5EC" stroke-width="1.5"/>
+          <line x1="62" y1="22" x2="62" y2="86" stroke="#FFE5EC" stroke-width="1.5"/>
+          <!-- Holly leaves + berries -->
+          <ellipse cx="48" cy="48" rx="8" ry="4" transform="rotate(-25 48 48)" fill="#2EC4B6" stroke="#2B0E24" stroke-width="2.5"/>
+          <ellipse cx="72" cy="48" rx="8" ry="4" transform="rotate(25 72 48)" fill="#2EC4B6" stroke="#2B0E24" stroke-width="2.5"/>
+          <circle cx="60" cy="49" r="4" fill="#FFD166" stroke="#2B0E24" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow-pill">Navidad en el Dulce Reino</p>
+      <h1 class="hero-title">¡Feliz Navidad, Caro!</h1>
+      <p class="hero-subtitle">
+        De la Dulce Princesa para su Marceline favorita
+        <span class="names-tag">Caro &amp; Ruby</span>
+      </p>
+    </header>
+
+    <!-- STATE 1: Sealed Gift (shown when valid key is in URL) -->
+    <section id="view-sealed" class="card-panel view-section" hidden>
+      <div class="gift-stage">
+        <button type="button" id="btn-open-gift" class="gift-box-btn" aria-label="Toca para abrir tu regalo de Navidad">
+          <span class="gift-sparkle s1" aria-hidden="true">✦</span>
+          <span class="gift-sparkle s2" aria-hidden="true">★</span>
+          <span class="gift-sparkle s3" aria-hidden="true">✦</span>
+          <svg class="gift-svg" viewBox="0 0 180 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Box Shadow -->
+            <ellipse cx="90" cy="154" rx="58" ry="10" fill="#14081F" opacity="0.45"/>
+            <!-- Box Body -->
+            <rect x="34" y="72" width="112" height="78" rx="14" fill="#FF77B7" stroke="#3D103D" stroke-width="4.5"/>
+            <!-- Vertical Ribbon -->
+            <rect x="78" y="72" width="24" height="78" fill="#FFD166" stroke="#3D103D" stroke-width="4"/>
+            <!-- Box Lid -->
+            <rect x="24" y="50" width="132" height="28" rx="10" fill="#FF99CC" stroke="#3D103D" stroke-width="4.5"/>
+            <rect x="78" y="50" width="24" height="28" fill="#FFD166" stroke="#3D103D" stroke-width="4"/>
+            <!-- Bow -->
+            <path d="M90 50C76 22 44 24 48 44C51 56 76 52 90 50Z" fill="#FFD166" stroke="#3D103D" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M90 50C104 22 136 24 132 44C129 56 104 52 90 50Z" fill="#FFD166" stroke="#3D103D" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="90" cy="50" r="10" fill="#E63946" stroke="#3D103D" stroke-width="4"/>
+            <!-- Royal Gem Seal -->
+            <circle cx="90" cy="112" r="13" fill="#5CE1E6" stroke="#3D103D" stroke-width="3.5"/>
+            <circle cx="86" cy="108" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+          </svg>
+          <span class="tap-cta">Toca para abrir tu regalo</span>
+        </button>
+      </div>
+
+      <p class="sealed-note">
+        Tienes un obsequio especial esperando desde la Tierra de Ooo...
+      </p>
+    </section>
+
+    <!-- STATE 2: Revealed Gift + Credentials -->
+    <section id="view-revealed" class="card-panel view-section reveal-enter" hidden>
+      <div class="royal-pass-badge">
+        <span>★ PASE REAL DEL DULCE REINO ★</span>
+      </div>
+
+      <h2 class="reveal-heading">¡1 Año de Max (HBO Max)!</h2>
+      <p class="reveal-copy">
+        Para que tú y Ruby disfruten maratones infinitos de <strong>Hora de Aventura</strong>,
+        <em>Tierras Lejanas</em>, <em>Fionna y Cake</em> y todas sus series favoritas todo el año.
+      </p>
+
+      <div class="credentials-box" aria-label="Credenciales de tu cuenta de Max">
+        <div class="cred-row">
+          <div class="cred-info">
+            <span class="cred-label">Correo de tu cuenta</span>
+            <code id="cred-email" class="cred-value">cargando...</code>
+          </div>
+          <button type="button" class="btn-copy" data-copy-target="email" aria-label="Copiar correo">
+            Copiar
+          </button>
+        </div>
+
+        <div class="cred-divider"></div>
+
+        <div class="cred-row">
+          <div class="cred-info">
+            <span class="cred-label">Contraseña</span>
+            <div class="password-wrap">
+              <code id="cred-password" class="cred-value" data-visible="false">••••••••••••</code>
+              <button
+                type="button"
+                id="btn-toggle-pass"
+                class="btn-eye"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                Ver
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn-copy" data-copy-target="password" aria-label="Copiar contraseña">
+            Copiar
+          </button>
+        </div>
+      </div>
+
+      <a
+        href="https://play.max.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary-max"
+      >
+        Ir a Max (HBO Max) ↗
+      </a>
+
+      <p class="helper-tip">
+        Tip: Copia primero el correo, abre Max, pégalo y luego regresa aquí para copiar la contraseña.
+      </p>
+
+      <div class="dedication-card">
+        <p class="dedication-text">
+          “Que esta Navidad esté llena de risas, cobijitas, chocolate caliente y las mejores aventuras juntas.”
+        </p>
+        <p class="dedication-sign">Con mucho cariño, <strong>Rogelio</strong> ♥</p>
+      </div>
+    </section>
+
+    <!-- STATE 3: Locked / Missing or Invalid QR Key -->
+    <section id="view-locked" class="card-panel view-section" hidden>
+      <div class="locked-icon" aria-hidden="true">🔒</div>
+      <h2 class="reveal-heading">Regalo sellado con magia</h2>
+      <p id="locked-message" class="reveal-copy">
+        Este regalo del Dulce Reino solo puede abrirse escaneando el código QR mágico de la carta navideña de Caro.
+      </p>
+      <div class="dedication-card">
+        <p class="dedication-sign">¡Felices fiestas de parte de <strong>Rogelio</strong>! 🎄</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

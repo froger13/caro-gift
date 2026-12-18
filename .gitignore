@@ -1,0 +1,7 @@
+# Herramientas privadas locales (NO subir al repositorio público)
+generador.html
+carta.html
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
